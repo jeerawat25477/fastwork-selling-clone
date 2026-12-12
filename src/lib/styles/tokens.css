@@ -1,0 +1,102 @@
+/* Design tokens. Values measured from the original page; font swapped for the Apple system stack. */
+:root {
+	--font-family-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+		'Helvetica Neue', 'Noto Sans Thai', 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-family-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue',
+		'Noto Sans Thai', 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-family-script: 'Snell Roundhand', 'Bradley Hand', 'Segoe Script', 'Noto Sans Thai Looped',
+		cursive;
+
+	--ink: rgb(43, 49, 59);
+	--ink-strong: rgb(34, 34, 34);
+	--ink-muted: rgb(141, 145, 151);
+	--line: rgba(228, 232, 239, 0.97);
+	--dark: rgb(19, 25, 34);
+	--bar: rgb(38, 38, 38);
+	--focus: rgb(5, 105, 255);
+	--accent-gradient: linear-gradient(
+		90deg,
+		rgb(130, 188, 255),
+		rgb(36, 131, 255),
+		rgb(255, 102, 244),
+		rgb(255, 48, 41),
+		rgb(254, 123, 2)
+	);
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-spring: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* Animatable custom properties, the trick the original uses to tween numbers in keyframes. */
+@property --entered {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+@property --copy-in {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+@property --cta-fill {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.2;
+}
+@property --sweep {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 0%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--ink);
+	font-family: var(--font-family-body);
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+button {
+	font: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+	}
+}

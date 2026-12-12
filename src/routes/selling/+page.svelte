@@ -1,0 +1,47 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { BRAND } from '#lib/brand.ts';
+	import Nav from '#lib/components/Nav.svelte';
+	import Hero from '#lib/sections/Hero.svelte';
+	import People from '#lib/sections/People.svelte';
+	import ProfileShowcase from '#lib/sections/ProfileShowcase.svelte';
+	import Pain from '#lib/sections/Pain.svelte';
+	import Commission from '#lib/sections/Commission.svelte';
+	import Platform from '#lib/sections/Platform.svelte';
+	import AppBand from '#lib/sections/AppBand.svelte';
+
+	let navDark = $state(false);
+
+	// The nav turns dark while a [data-theme="dark"] section sits under it.
+	onMount(() => {
+		let frame = 0;
+		const check = () => {
+			frame = 0;
+			const y = 40;
+			navDark = [...document.querySelectorAll<HTMLElement>('[data-theme="dark"]')].some((el) => {
+				const r = el.getBoundingClientRect();
+				return r.top <= y && r.bottom >= y;
+			});
+		};
+		const onScroll = () => (frame ||= requestAnimationFrame(check));
+		check();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	});
+</script>
+
+<svelte:head>
+	<title>{BRAND} · Show the world what you can do</title>
+	<meta name="description" content="In the age of AI, your portfolio proves why clients need you." />
+</svelte:head>
+
+<Nav dark={navDark} />
+<main>
+	<Hero />
+	<People />
+	<ProfileShowcase />
+	<Pain />
+	<Commission />
+	<Platform />
+	<AppBand />
+</main>
