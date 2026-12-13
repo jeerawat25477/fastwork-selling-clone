@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { reveal } from '#lib/actions/scroll.ts';
-	import { BRAND, BRAND_DOMAIN } from '#lib/brand.ts';
+	import { BRAND_DOMAIN } from '#lib/brand.ts';
 	import Logo from '#lib/components/Logo.svelte';
 
 	// Decorative pseudo-QR: a deterministic 21x21 pattern with the three finder squares.
@@ -25,7 +25,13 @@
 <section class="app-band" use:reveal>
 	<h2 id="app-band-heading">
 		<span>Possibilities in your pocket</span>
-		<strong>Get the {BRAND_DOMAIN} app</strong>
+		<strong
+			>Get the <span class="underlined"
+				>{BRAND_DOMAIN} app<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"
+					><path d="M3 13 C 60 5, 150 3, 220 8 S 285 15, 297 7" pathLength="1" /></svg
+				></span
+			></strong
+		>
 	</h2>
 
 	<div class="cards">
@@ -54,14 +60,15 @@
 	</div>
 </section>
 
-<footer class="footer">
-	<Logo size={18} />
-	<small>© 2026 {BRAND}. A learning clone for practice; not affiliated with any real service.</small>
-</footer>
 
 <style>
 	.app-band {
+		/* Blurs away while the nav grows into the closing panel. */
+		--fade: clamp(0, calc(1 - var(--morph, 0) / 0.5), 1);
+		min-height: 100svh;
 		padding: 20svh 24px 16svh;
+		opacity: var(--fade);
+		filter: blur(calc((1 - var(--fade)) * 12px));
 		background: #f5f5f7;
 		text-align: center;
 	}
@@ -74,7 +81,7 @@
 		font-weight: 500;
 		letter-spacing: -0.025em;
 	}
-	h2 span {
+	h2 > span {
 		color: var(--ink-muted);
 		font-size: clamp(20px, 2vw, 28px);
 	}
@@ -198,18 +205,32 @@
 	.store b {
 		font-size: 16px;
 	}
-	.footer {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		flex-wrap: wrap;
-		padding: 28px clamp(16px, 5vw, 80px);
-		background: #f5f5f7;
-		border-top: 1px solid #e5e5ea;
-		color: var(--ink);
+	.underlined {
+		position: relative;
+		white-space: nowrap;
 	}
-	.footer small {
-		color: var(--ink-muted);
+	.underlined svg {
+		position: absolute;
+		left: 0;
+		bottom: -12px;
+		width: 100%;
+		height: 14px;
+		overflow: visible;
+	}
+	.underlined path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.5;
+		stroke-linecap: round;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+	.app-band:global(.is-visible) .underlined path {
+		animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+	}
+	@keyframes draw {
+		to {
+			stroke-dashoffset: 0;
+		}
 	}
 </style>

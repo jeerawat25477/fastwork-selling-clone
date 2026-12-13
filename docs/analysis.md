@@ -24,7 +24,8 @@
 | 4 | Pain (พื้นมืด) | โน้ตกระดาษแปะลงมาทีละแผ่น (`pain-note-stick`) | `Pain.svelte` |
 | 5 | Commission | แผ่นขาวเลื่อนทับพื้นมืด, เส้นใต้วาดเอง (`commission-underline-draw`), gradient กวาด (`commission-accent-sweep`) | `Commission.svelte` |
 | 6 | Platform (4 ฟีเจอร์) | การ์ดหดเข้าที่, รีวิววิ่ง marquee, ช่อง search พิมพ์เอง (`typing-caret`), โล่ + เส้นประวิ่ง | `Platform.svelte` |
-| 7 | App band | ไอคอนสั่น (`jiggle`), QR | `AppBand.svelte` |
+| 7 | App band | ไอคอนสั่น (`jiggle`), QR, เส้นใต้ลายมือ, เบลอหายตอน morph | `AppBand.svelte` |
+| 8 | **ฉากปิดท้าย (morph)** | **ไม่ใช่ section แยก** — ถึงท้ายหน้าแล้ว scroll ต่อ แถบ nav ด้านบนจะค่อยๆ ขยาย (`--morph` 0→1) กลายเป็นแผ่นมืดเต็มจอ มีภาพผลงานเลื่อนขึ้นลง, "The future of work is coming." และ footer; scroll ขึ้นเพื่อหด | `Nav.svelte` + `actions/morph.ts` (มี unit test) |
 
 ## 3. แนวคิดหลักที่ได้เรียนรู้
 
@@ -50,3 +51,4 @@
    - test `progress()` คืนค่า `-0` แทน `0` → แก้เงื่อนไข clamp
    - CSS selector `:global(.is-visible) > .x` ถูก Svelte ตัดทิ้ง → ต้องผูกกับ class ที่ scoped (`.feature:global(.is-visible) > .x`)
    - grid item ล้นจอ → ใส่ `min-width: 0`
+   - รอบแรกตกหล่นฉากปิดท้าย เพราะมันโผล่เฉพาะตอน scroll ต่อที่ท้ายหน้า — เจอจากการเทียบกับวิดีโอที่อัดจากเว็บจริง แล้วใช้ JS ส่อง `--morph` บนเว็บจริงขณะ scroll ถึงรู้ว่า nav คือตัวที่ขยาย

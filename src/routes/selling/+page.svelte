@@ -9,8 +9,11 @@
 	import Commission from '#lib/sections/Commission.svelte';
 	import Platform from '#lib/sections/Platform.svelte';
 	import AppBand from '#lib/sections/AppBand.svelte';
+	import { endMorph } from '#lib/actions/morph.ts';
 
 	let navDark = $state(false);
+	let navEarn = $state(false);
+	let morph = $state(0);
 
 	// The nav turns dark while a [data-theme="dark"] section sits under it.
 	onMount(() => {
@@ -18,6 +21,7 @@
 		const check = () => {
 			frame = 0;
 			const y = 40;
+			navEarn = window.scrollY > window.innerHeight * 0.6;
 			navDark = [...document.querySelectorAll<HTMLElement>('[data-theme="dark"]')].some((el) => {
 				const r = el.getBoundingClientRect();
 				return r.top <= y && r.bottom >= y;
@@ -35,8 +39,8 @@
 	<meta name="description" content="In the age of AI, your portfolio proves why clients need you." />
 </svelte:head>
 
-<Nav dark={navDark} />
-<main>
+<Nav dark={navDark} earn={navEarn} morphing={morph > 0.001} expanded={morph > 0.99} />
+<main use:endMorph={(m) => (morph = m)}>
 	<Hero />
 	<People />
 	<ProfileShowcase />
