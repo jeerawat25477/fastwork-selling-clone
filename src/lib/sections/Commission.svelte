@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { reveal } from '#lib/actions/scroll.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { fullBleed } from '#lib/actions/panel.ts';
 </script>
 
 <section class="commission">
-	<div class="panel">
+	<div class="panel" use:fullBleed>
 		<header class="head" use:reveal>
 			<h2 id="commission-heading">
 				<span class="muted">Other platforms keep taking a cut.</span>
@@ -60,15 +61,15 @@
 	.commission {
 		position: relative;
 		margin-top: -40svh; /* panel slides up over the end of the dark Pain scene */
-		padding: 0 12px 12svh;
+		padding: 0 0 12svh;
 		background: linear-gradient(transparent 40svh, var(--dark) 40svh);
 		z-index: 3;
 	}
+	/* Full-bleed box; the fullBleed action scales it into an inset card. */
 	.panel {
-		max-width: 1240px;
-		margin: 0 auto;
-		padding: 96px clamp(20px, 6vw, 96px) 120px;
+		padding: 96px max(clamp(20px, 6vw, 96px), calc((100% - 1100px) / 2)) 120px;
 		border-radius: 32px;
+		will-change: transform;
 		background: #fff;
 		color: var(--ink-strong);
 		box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.35);
@@ -308,7 +309,6 @@
 		}
 		.panel {
 			padding: 64px 20px 80px;
-			border-radius: 24px;
 		}
 	}
 </style>

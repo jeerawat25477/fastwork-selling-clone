@@ -22,10 +22,12 @@
 			frame = 0;
 			const y = 40;
 			navEarn = window.scrollY > window.innerHeight * 0.6;
-			navDark = [...document.querySelectorAll<HTMLElement>('[data-theme="dark"]')].some((el) => {
-				const r = el.getBoundingClientRect();
-				return r.top <= y && r.bottom >= y;
-			});
+			// Sections overlap (the pain scene pins under the showcase), so ask what is
+			// actually painted under the nav rather than which boxes span y.
+			const under = document
+				.elementsFromPoint(window.innerWidth / 2, y)
+				.find((el) => !el.closest('header.nav'));
+			navDark = !!under?.closest('[data-theme="dark"]');
 		};
 		const onScroll = () => (frame ||= requestAnimationFrame(check));
 		check();

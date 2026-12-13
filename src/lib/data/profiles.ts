@@ -132,7 +132,19 @@ export const painNotes = [
 	{ text: 'The client still hasn’t paid...', color: '#c9b6ff', x: 38, y: 34, r: 3 },
 	{ text: 'Where should I keep my paperwork?', color: '#ffb4a8', x: 68, y: 26, r: -2 },
 	{ text: 'How do I build a portfolio website?', color: '#9fe3e0', x: 52, y: 58, r: 5 },
-	{ text: 'How to find my next order?', color: '#ffb4a8', x: 14, y: 62, r: 3 },
-	{ text: 'I don’t have any reviews to build credibility...', color: '#ffe08a', x: 72, y: 60, r: -5 },
-	{ text: 'Tax season is coming again...', color: '#a8c8ff', x: 32, y: 70, r: -3 }
+	{ text: 'I don’t have any reviews to build credibility...', color: '#ffe08a', x: 22, y: 62, r: -5 }
 ];
+
+/** Notes that keep landing while the reader lingers on the scene. */
+export const painExtras = [
+	'Tax season is coming again...',
+	'How to find my next order?',
+	'What’s even left after the commission fee?',
+	'I hate platform commission...',
+	'How do clients pay me?',
+	'Another revision request...',
+	'Is this client even real?',
+	'Where do I send my invoice?'
+];
+
+export const noteColors = ['#ffb4a8', '#e6e6e6', '#9fe3e0', '#c9b6ff', '#ffe08a', '#a8e6a1', '#a8c8ff'];
